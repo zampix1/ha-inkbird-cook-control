@@ -46,6 +46,11 @@ BASE = {
 }
 
 
+def bundle_bytes(path):
+    # Preserve the original Windows-built 1.5.0 ZIP on LF checkouts, too.
+    return path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+
+
 def source_file(root, source):
     path = root / source
     if path.resolve() != path or not path.is_file():
@@ -115,11 +120,11 @@ def build(output):
             info = ZipInfo(destination, date_time=(2026, 1, 1, 0, 0, 0))
             info.compress_type = ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            archive.writestr(info, path.read_bytes())
+            archive.writestr(info, bundle_bytes(path))
         info = ZipInfo("cook-control/LICENSE.integration", date_time=(2026, 1, 1, 0, 0, 0))
         info.compress_type = ZIP_DEFLATED
         info.external_attr = 0o644 << 16
-        archive.writestr(info, (ROOT / "LICENSE").read_bytes())
+        archive.writestr(info, bundle_bytes(ROOT / "LICENSE"))
     return output
 
 
