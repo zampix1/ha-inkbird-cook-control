@@ -1,6 +1,6 @@
 # Inkbird Cook Control
 
-[Cook Control 1.5.0 ZIP](https://github.com/zampix1/ha-inkbird-int14/releases/download/cook-control-v1.5.0/inkbird-cook-control-1.5.0.zip) · [Guida in italiano](README.it.md) · [Validation history](VALIDATION.md)
+[Cook Control 1.5.0 ZIP](https://github.com/zampix1/ha-inkbird-cook-control/releases/download/v1.5.0/inkbird-cook-control-1.5.0.zip) · [Guida in italiano](README.it.md) · [Validation history](VALIDATION.md)
 
 The installation steps are for **Cook Control 1.5.0**. The ZIP includes the dashboard and the Cook Control backend, not the INT or IHT drivers.
 
@@ -186,7 +186,7 @@ to expose the dashboard. Existing HA service/helper permissions still apply.
 ## Install or upgrade
 
 1. Download the **ZIP asset**, not GitHub's source-code archive, from the
-   [Cook Control 1.5.0 release](https://github.com/zampix1/ha-inkbird-int14/releases/tag/cook-control-v1.5.0).
+   [Cook Control 1.5.0 release](https://github.com/zampix1/ha-inkbird-cook-control/releases/tag/v1.5.0).
    Extract it outside the HA configuration directory. It contains the Cook
    backend, YAML package, web modules and dashboard definition, not the drivers.
 2. **Upgrading?** Finish active cooks or plan for the interruption. Make a

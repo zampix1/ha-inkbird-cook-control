@@ -1,6 +1,6 @@
 # Inkbird Cook Control
 
-[ZIP Cook Control 1.5.0](https://github.com/zampix1/ha-inkbird-int14/releases/download/cook-control-v1.5.0/inkbird-cook-control-1.5.0.zip) · [English guide](README.md) · [Registro delle verifiche](VALIDATION.md)
+[ZIP Cook Control 1.5.0](https://github.com/zampix1/ha-inkbird-cook-control/releases/download/v1.5.0/inkbird-cook-control-1.5.0.zip) · [English guide](README.md) · [Registro delle verifiche](VALIDATION.md)
 
 Le istruzioni di installazione riguardano **Cook Control 1.5.0**. Lo ZIP contiene la dashboard e il backend Cook Control, non i driver INT o IHT.
 
@@ -190,7 +190,7 @@ validi i permessi esistenti.
 ## Installazione e aggiornamento
 
 1. Scarica **lo ZIP del pacchetto**, non l'archivio del codice sorgente, dalla
-   [release Cook Control 1.5.0](https://github.com/zampix1/ha-inkbird-int14/releases/tag/cook-control-v1.5.0).
+   [release Cook Control 1.5.0](https://github.com/zampix1/ha-inkbird-cook-control/releases/tag/v1.5.0).
    Estrailo fuori dalla cartella di configurazione di HA. Contiene backend Cook,
    package YAML, moduli web e definizione della plancia, non i driver.
 2. **Stai aggiornando?** Termina le cotture attive o pianifica l'interruzione.

@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: zampix1/ha-inkbird-int14
-          ref: befbbfaf219b0571f319d475097f129cc372747a
+          ref: 411db05253a8d678fcc4e3442590ba975d2ac948
           path: .int-source
           persist-credentials: false
       - uses: actions/setup-python@v5
