@@ -1,0 +1,36 @@
+name: Cook Control
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: zampix1/ha-inkbird-int14
+          ref: befbbfaf219b0571f319d475097f129cc372747a
+          path: .int-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install pytest ruff pyyaml jinja2
+      - run: ruff check --exclude .int-source .
+      - run: ruff format --check --exclude .int-source .
+      - run: python -m pytest tests
+        env:
+          INKBIRD_INT_SOURCE: .int-source
+      - run: node test_dashboard.mjs
+      - run: node test_cooking_ui.mjs
+      - run: node --test test_history.mjs
+      - run: python build_bundle.py --output "$RUNNER_TEMP/cook.zip"
+      - name: Check the original 1.5.0 release
+        if: github.ref == 'refs/tags/v1.5.0'
+        run: echo "aec5df2b92828346842c9567987874f64d5ff17311d41fe991e7a5c8bf035d73  $RUNNER_TEMP/cook.zip" | sha256sum -c -
